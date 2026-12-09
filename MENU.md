@@ -62,7 +62,7 @@ flowchart LR
     ANZ --> A1["Speed · LCD links · MFA<br/>LCD rechts · Theme"]
     ANZ --> ELE["<b>Elemente</b>"]
     ANZ --> A2["Zeigerträgheit · Needle Sweep"]
-    ELE --> E0["Zeiger, Uhrzeit, Ladedruck …<br/>ein- / ausblenden"]
+    ELE --> E0["Zeiger, Ladedruck, Warnsymbole …<br/>ein- / ausblenden"]
 
     FZG --> TAN["<b>Tank</b>"]
     FZG --> REI["<b>Reifen</b>"]
@@ -172,11 +172,20 @@ Radsignal und klein darüber der GPS-Wert.
 
 | Screen | Was du ein-/ausschalten kannst |
 |---|---|
-| **Screen 1** | Drehzahl Zeiger · Ladedruck · Uhrzeit |
+| **Screen 1** | Drehzahl Zeiger · Ladedruck · Warnsymbole |
 | **Screen 3** | Drehzahl Zeiger · Drehzahl Bogen · Ladedruck · Ladeluft Temp · Tageskilometerzähler · Uhrzeit |
 
 **Drehzahl Bogen** (Screen 3) ist eine Auswahl: `Aus` · `Zeiger` (wandert mit) ·
 `Voll` (fest auf 100 %).
+
+**Ladedruck** (Screen 1) ist eine Auswahl: `Aus` · `1.0` · `1.6` (Skala bis
+1,0 oder 1,6 bar). Für `1.6` muss das Skalenbild aus der `sd-karte_v1.4.1.zip`
+auf der Karte liegen, sonst steht dort `1.6 fehlt`.
+
+**Warnsymbole** (Screen 1) ist eine Auswahl für die Reihe der Kontrollleuchten:
+`Aus` · `Hintergr. aus` (nur leuchtende Lampen, ohne dunkles Glas) · `Komplett`.
+
+Die **Uhrzeit** auf Screen 1 zeigst du über das Mittel-LCD (MFA) an.
 
 > **Kühlwasser- und Tankzeiger stehen nicht in der Liste.** Sie sind
 > Pflichtanzeigen und werden immer angezeigt.
@@ -267,6 +276,18 @@ Darunter, für alle Geber zusammen:
 > Fehlt die Datei auf der Karte, legt die Firmware beim Start selbst eine
 > kommentierte Vorlage an. Punkt **und** Komma sind als Dezimaltrenner erlaubt,
 > die Reihenfolge der Messpunkte ist egal.
+
+**Warnschwellen** stehen in derselben Datei ganz unten im Abschnitt `[warn]`:
+
+| Eintrag | Bedeutung | Werkswert | Erlaubt |
+|---|---|---|---|
+| `boost` | Warnung „Ladedruck hoch" über … bar | 2.0 | 0.5 – 2.9 |
+| `coolant` | Warnung „Wasser heiß" ab … °C | 118 | 90 – 130 |
+| `oil_pres` | Warnung „Öldruck" unter … bar | 0.8 | 0.3 – 3.0 |
+| `tank` | Tank-Reserve ab … % | 10 | 0 – 30 |
+
+Ein fehlender Eintrag bleibt auf Werkswert. Ein Wert außerhalb des erlaubten
+Bereichs verwirft den ganzen Abschnitt, dann bleiben die bisherigen Schwellen.
 
 ---
 

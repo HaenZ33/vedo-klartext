@@ -5,6 +5,85 @@ Die aktuell installierte Version steht im Boot-Screen und unten im Menü.
 
 ---
 
+## v1.4.1 (Beta) – 09.12.2026
+
+**Screen 1 bekommt echte Kontrollleuchten.** Blinker, Fernlicht, Vorglühen und
+Ladekontrolle sehen jetzt aus wie im Original-Kombi und glimmen beim Einschalten
+weich auf. Dazu kommen eine Ladedruckskala bis 1,6 bar und Warnschwellen, die du
+selbst festlegen kannst.
+
+---
+
+### Neu
+
+**Kontrollleuchten auf Screen 1**
+- Blinker links und rechts, Fernlicht, Vorglühen, Ladekontrolle und ein
+  gemeinsames Feld für Sensorfehler und Hinweise (Öldruck, Wasser, Ladedruck,
+  Tank) sitzen jetzt als eigene Leuchten in einer Reihe.
+- Jede Leuchte hat ein dunkles „Glas", das immer zu sehen ist. Geht sie an,
+  glimmt sie kurz auf wie eine Glühbirne und klingt beim Ausgehen weich nach.
+- Stehen Sensorfehler **und** ein Hinweis gleichzeitig an, wechseln sie sich
+  im gemeinsamen Feld alle 2 Sekunden ab.
+- Einstellbar unter **Anzeige → Elemente → Warnsymbole** (nur Screen 1):
+  `Aus` · `Hintergr. aus` (nur die leuchtenden Lampen, ohne dunkles Glas) ·
+  `Komplett`.
+
+**Ladedruckskala bis 1,6 bar (Screen 1)**
+- Unter **Anzeige → Elemente → Ladedruck** gibt es jetzt `Aus` · `1.0` · `1.6`.
+  Bei `1.6` wechseln Skala und Zeiger gemeinsam auf den größeren Bereich.
+- Das Skalenbild kommt von der SD-Karte, aus der `sd-karte_v1.4.1.zip`
+  (siehe [README.md](https://github.com/HaenZ33/vedo-klartext/blob/v1.4.1/README.md#themes-auf-die-sd-karte)). Ohne Karte steht dort
+  `1.6 fehlt`, und die Anzeige bleibt bei 1,0 bar.
+
+**Warnschwellen selbst festlegen**
+- In der Datei `/sdcard/cfg/sensor_cal.ini` gibt es ganz unten den neuen
+  Abschnitt `[warn]`:
+
+  | Eintrag | Bedeutung | Werkswert | Erlaubt |
+  |---|---|---|---|
+  | `boost` | Warnung „Ladedruck hoch" über … bar | 2.0 | 0.5 – 2.9 |
+  | `coolant` | Warnung „Wasser heiß" ab … °C | 118 | 90 – 130 |
+  | `oil_pres` | Warnung „Öldruck" unter … bar | 0.8 | 0.3 – 3.0 |
+  | `tank` | Tank-Reserve ab … % | 10 | 0 – 30 |
+
+- Was fehlt, bleibt auf Werkswert. Liegt ein Wert außerhalb des erlaubten
+  Bereichs, wird der ganze Abschnitt ignoriert, und die bisherigen Schwellen
+  bleiben aktiv.
+- Hast du die Datei schon auf der Karte, fehlt der Abschnitt dort noch. Entweder
+  von Hand anhängen oder unter **Fahrzeug → Sensoren → Vorlage auf SD** die Datei
+  neu schreiben lassen. **Achtung:** Das überschreibt die Datei mit dem Stand
+  aus dem Gerät.
+- Wie bei den Kennlinien gilt: Die Karte wird nur beim Start gelesen, danach
+  merkt sich das Gerät die Werte auch ohne Karte.
+
+### Geändert
+
+- **Ladedruck:** Die Warnung kommt jetzt erst ab **2,0 bar** statt 1,5 bar (über
+  `boost` änderbar). Als Sensorfehler gilt ein Wert erst ab 3,0 bar, also am Ende
+  des Messbereichs.
+- **Uhrzeit auf Screen 1:** Der Schalter unter *Elemente* ist weg. Die Uhrzeit
+  zeigst du jetzt über das Mittel-LCD (MFA) an.
+- **Themes:** Die Bilder für Blinker, Fernlicht, Öldruck und Sensorfehler kommen
+  nicht mehr aus dem Theme, sondern sind fest in der Firmware. Ältere Theme-Ordner
+  funktionieren weiter, diese Dateien darin werden einfach nicht mehr benutzt.
+
+### Hinweise
+
+- **Diese Version kommt normal über die SD-Karte.** Nimm
+  `vedo_klartext_v1.4.1.bin`. Kommst du von **1.3.4 oder älter**, benenne sie
+  vorher in `vedo_klartext.bin` um. Der Ablauf steht in der
+  [README.md](https://github.com/HaenZ33/vedo-klartext/blob/v1.4.1/README.md).
+- **Alle Einstellungen und der Kilometerstand bleiben erhalten.**
+- **Die Speicheraufteilung hat sich geändert** (Platz für Fehlerberichte). Beim
+  Update über die SD-Karte musst du darauf nicht achten. Wer mit dem Flash-Tool
+  arbeitet, trägt wie immer **alle vier Zeilen** ein und setzt **kein**
+  ERASE-Häkchen.
+- Neue Themes und die 1,6-bar-Skala: Ersetze den Ordner `themes` auf der Karte
+  durch den aus `sd-karte_v1.4.1.zip`.
+- Die [MENU.md](https://github.com/HaenZ33/vedo-klartext/blob/v1.4.1/MENU.md) ist auf diesen Stand nachgezogen.
+
+---
+
 ## v1.4.0 (Beta) – 30.10.2026
 
 **Die Bedienung ist neu.** Drehen am Encoder schaltet jetzt durch, was in den
